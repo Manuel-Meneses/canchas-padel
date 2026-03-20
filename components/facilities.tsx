@@ -1,66 +1,66 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Grid3X3, Leaf, Wine } from "lucide-react";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 const facilities = [
   {
     icon: Grid3X3,
-    title: "Canchas de Blindex",
-    description:
-      "6 canchas con paredes de cristal templado de última generación. Visibilidad perfecta y máxima seguridad.",
+    title: "Canchas Profesionales",
+    description: "Paredes de cristal templado y visibilidad perfecta.",
+    image: "https://images.unsplash.com/photo-1622279457486-62dcc4a631d1?auto=format&fit=crop&w=800&q=80" // Foto genérica de padel
   },
   {
     icon: Leaf,
-    title: "Césped Sintético Pro",
-    description:
-      "Superficie de juego profesional certificada FIP. Ideal para rendimiento y cuidado de articulaciones.",
+    title: "Césped Sintético",
+    description: "Superficie FIP para rendimiento y cuidado de articulaciones.",
+    image: "https://images.unsplash.com/photo-1625534888062-88fde64a50d2?auto=format&fit=crop&w=800&q=80"
   },
   {
     icon: Wine,
-    title: "Bar & Tercer Tiempo",
-    description:
-      "Espacio gourmet para después del partido. Bebidas frías, picadas y la mejor vista a las canchas.",
+    title: "Tercer Tiempo",
+    description: "Bebidas frías, picadas y la mejor vista a las canchas.",
+    image: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80"
   },
 ];
 
 export function Facilities() {
   return (
-    <section className="py-20 px-4 bg-secondary/30">
+    <section className="py-20 px-4 bg-secondary/30 overflow-hidden">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <span className="inline-block px-4 py-1.5 mb-4 text-sm font-medium bg-primary/10 text-primary border border-primary/30 rounded-full">
-            Instalaciones
+            Nuestras Instalaciones
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4 text-balance">
-            Todo lo que Necesitás para{" "}
-            <span className="text-primary">Jugar como Pro</span>
+            Todo lo que Necesitás para <span className="text-primary">Jugar como Pro</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-pretty">
-            Nuestras instalaciones están diseñadas para ofrecerte la mejor
-            experiencia de padel
-          </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {facilities.map((facility, index) => (
-            <Card
-              key={facility.title}
-              className="group bg-card border-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-1"
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
-              <CardContent className="p-6">
-                <div className="w-14 h-14 mb-4 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
-                  <facility.icon className="w-7 h-7 text-primary" />
-                </div>
-                <h3 className="text-xl font-semibold text-card-foreground mb-2">
-                  {facility.title}
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {facility.description}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        {/* 🔥 NUEVO: Carrusel con Fotos */}
+        <Carousel className="w-full max-w-5xl mx-auto" opts={{ align: "start", loop: true }}>
+          <CarouselContent className="-ml-4">
+            {facilities.map((facility, index) => (
+              <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                <Card className="bg-card border-border overflow-hidden h-full">
+                  <div className="h-48 w-full relative">
+                    <img src={facility.image} alt={facility.title} className="w-full h-full object-cover" />
+                    <div className="absolute top-3 left-3 bg-background/80 backdrop-blur-md p-2 rounded-lg">
+                      <facility.icon className="w-5 h-5 text-primary" />
+                    </div>
+                  </div>
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-semibold text-card-foreground mb-2">{facility.title}</h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed">{facility.description}</p>
+                  </CardContent>
+                </Card>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <div className="hidden md:block">
+            <CarouselPrevious className="left-[-50px]" />
+            <CarouselNext className="right-[-50px]" />
+          </div>
+        </Carousel>
       </div>
     </section>
   );
