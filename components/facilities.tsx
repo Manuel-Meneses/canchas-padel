@@ -7,13 +7,13 @@ const facilities = [
     icon: Grid3X3,
     title: "Canchas Profesionales",
     description: "Paredes de cristal templado y visibilidad perfecta.",
-    image: "https://images.unsplash.com/photo-1622279457486-62dcc4a631d1?auto=format&fit=crop&w=800&q=80" // Foto genérica de padel
+    image: "/images/large.jpg" // Foto genérica de padel
   },
   {
     icon: Leaf,
     title: "Césped Sintético",
     description: "Superficie FIP para rendimiento y cuidado de articulaciones.",
-    image: "https://images.unsplash.com/photo-1625534888062-88fde64a50d2?auto=format&fit=crop&w=800&q=80"
+    image: "/images/padel_pasto.jpg"
   },
   {
     icon: Wine,
